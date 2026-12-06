@@ -1,0 +1,97 @@
+#!/bin/bash
+# First boot of the stack's VM (cloud-init runs this once, as root).
+# It installs Locust, downloads the stack's own code and starts the load driver as a service.
+# Later boots (after the lab stops and restarts the VM) just start the service again.
+# The output below goes to /var/log/finops-bootstrap.log and to the VM's console log, which can be read with:
+#   aws ec2 get-console-output --instance-id <id> --latest --output text
+exec > >(tee -a /var/log/finops-bootstrap.log /dev/console) 2>&1
+echo "finops bootstrap: start $(date -u +%FT%TZ)"
+
+retry() {
+  n=0
+  until "$@"; do
+    n=$((n + 1))
+    if [ "$n" -ge 8 ]; then return 1; fi
+    echo "finops bootstrap: retry $n of: $*"
+    sleep 15
+  done
+}
+
+mkdir -p /opt/finops
+export AWS_DEFAULT_REGION=${region}
+
+# 1. A Python that Locust supports (3.10 or newer). Amazon Linux 2023's default one is older.
+PY=""
+for v in 3.12 3.11 3.13; do
+  if dnf -q list --available python$v >/dev/null 2>&1 || rpm -q python$v >/dev/null 2>&1; then
+    if retry dnf install -y python$v python$v-pip; then
+      PY=/usr/bin/python$v
+      break
+    fi
+  fi
+done
+if [ -z "$PY" ]; then echo "finops bootstrap: FAILED no Python 3.10+ available"; exit 1; fi
+$PY -m pip --version >/dev/null 2>&1 || $PY -m ensurepip --upgrade
+echo "finops bootstrap: using $PY"
+
+# 2. Locust and boto3 into a private folder (nothing else on the VM is touched)
+retry $PY -m pip install --quiet --target /opt/finops/site "locust==${locust_version}" boto3 || { echo "finops bootstrap: FAILED pip install"; exit 1; }
+
+# 3. Settings for the driver
+cat > /etc/finops.env <<'ENVEOF'
+STATE_TABLE=${state_table}
+API_BASE=${api_base}
+AWS_DEFAULT_REGION=${region}
+AWS_REGION=${region}
+BASE_REQUESTS=${base_requests}
+LOAD_SCALE=${load_scale}
+MAX_PER_TICK=${max_per_tick}
+RECEIPT_FRACTION=${receipt_frac}
+TICK_SECONDS=${tick_seconds}
+WORKLOAD=${workload}
+ARTICLE_COUNT=${article_count}
+ARTICLE_KB=${article_kb}
+ENVEOF
+
+# 4. Code: the same zip the Lambda functions run from, fetched again at every boot so the VM always runs
+#    the deployed version (if the download fails, the last copy is used).
+cat > /opt/finops/fetch.sh <<'FETCHEOF'
+#!/bin/bash
+set -e
+export AWS_DEFAULT_REGION=${region}
+URL=$(aws lambda get-function --function-name ${function_name} --query Code.Location --output text)
+curl -sSfL --retry 5 "$URL" -o /tmp/finops-code.zip
+rm -rf /opt/finops/code.new
+python3 -m zipfile -e /tmp/finops-code.zip /opt/finops/code.new
+rm -rf /opt/finops/code
+mv /opt/finops/code.new /opt/finops/code
+echo "finops fetch: code updated"
+FETCHEOF
+chmod +x /opt/finops/fetch.sh
+retry /opt/finops/fetch.sh || { echo "finops bootstrap: FAILED could not download the code"; exit 1; }
+
+# 5. The service
+cat > /etc/systemd/system/finops-driver.service <<UNITEOF
+[Unit]
+Description=FinOps lab load driver (Locust)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/finops.env
+Environment=PYTHONPATH=/opt/finops/site:/opt/finops/code
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/opt/finops/code
+ExecStartPre=-/opt/finops/fetch.sh
+ExecStart=$PY -c "import sys; sys.path.insert(0, '/opt/finops/code'); import driver; sys.exit(driver.main())"
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target
+UNITEOF
+systemctl daemon-reload
+systemctl enable --now finops-driver
+echo "finops bootstrap: done $(date -u +%FT%TZ)"

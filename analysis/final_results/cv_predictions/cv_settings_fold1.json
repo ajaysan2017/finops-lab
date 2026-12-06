@@ -1,0 +1,43 @@
+{
+ "ETS": {
+  "seasonal": true,
+  "weekly_blend": 0.0
+ },
+ "ARIMA": {
+  "order": [
+   1,
+   1,
+   1
+  ],
+  "weekly_blend": 0.25
+ },
+ "Prophet": {
+  "weekly_prior": 0.1,
+  "changepoint_prior": 0.05,
+  "weekly_blend": 0.0
+ },
+ "SARIMA": {
+  "order": [
+   1,
+   0,
+   0
+  ],
+  "seasonal_order": [
+   1,
+   0,
+   0,
+   24
+  ],
+  "weekly_blend": 0.0
+ },
+ "AutoARIMA": {
+  "m": 24,
+  "seasonal": true,
+  "weekly_blend": 0.0
+ },
+ "XGBoost": {
+  "max_depth": 2,
+  "n_estimators": 220,
+  "learning_rate": 0.03
+ }
+}

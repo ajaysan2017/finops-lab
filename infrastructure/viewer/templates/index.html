@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Every student's run,<br>one screen.</h1>
+  <p>Each run is one lab account playing a 14-day workload. Pick one to see its virtual machine (type, vCPU, RAM, disk, state) and what the run cost at list price.</p>
+</div>
+
+{% if runs %}
+<div class="cards">
+  {% for ru in runs %}
+  <a class="cust-card" href="{{ url_for('run_page', run_id=ru.run_id) }}">
+    <span class="avatar">{{ ru.profile[:1]|upper }}</span>
+    <span>
+      <strong>{{ ru.label }}</strong>
+      <small>{% if ru.status == 'done' %}Finished{% else %}{{ ru.ticks_done }} of {{ ru.total_sim_hours }} hours played{% endif %}</small>
+    </span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="panel" style="margin-top:28px">
+  <h2>No data yet</h2>
+  <p class="muted">The dashboard found no <code>runs.csv</code> in <code class="mono">{{ dataset_dir }}</code>. Build the dataset first:
+  sync the central bucket, then run <code>scripts/build_dataset.py</code> and <code>scripts/list_cost.py</code> (see docs/RUNBOOK.md), or try
+  <code>python3 scripts/demo_dataset.py</code> for made-up sample data.</p>
+</div>
+{% endif %}
+{% endblock %}

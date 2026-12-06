@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/lambda.zip
+central/ingest.zip
+__pycache__/
+.pytest_cache/
+raw/
+dataset/
+*.pyc
+viewer/.env
+dataset-demo/
+.venv/

@@ -1,0 +1,27 @@
+# OS and editor files
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Terraform: state, providers and build artefacts
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+infrastructure/terraform/lambda.zip
+infrastructure/central/ingest.zip
+
+# Private: ingest URL and key of the central store, local secrets, run logs
+*.auto.tfvars
+infrastructure/viewer/.env
+*.log
+infrastructure/destroy_log.txt
+infrastructure/queue_started.txt
+
+# Raw downloads (too large for GitHub)
+infrastructure/raw/
+infrastructure/dataset/

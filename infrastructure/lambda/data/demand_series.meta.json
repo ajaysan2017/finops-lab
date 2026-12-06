@@ -1,0 +1,25 @@
+{
+  "source": "Azure Functions trace 2019 (HTTP-triggered apps only), CC-BY 4.0",
+  "citation": "Shahrad et al., Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider, USENIX ATC 2020",
+  "selection": {
+    "min_mean_per_hour": 100.0,
+    "max_zero_hours": 6,
+    "max_peak_over_mean": 6.0,
+    "class_ranges": {
+      "steady": [
+        0.02,
+        0.25
+      ],
+      "mid": [
+        0.4,
+        0.6
+      ],
+      "volatile": [
+        0.75,
+        0.97
+      ]
+    },
+    "per_class": 12
+  },
+  "series": 36
+}

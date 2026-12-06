@@ -1,0 +1,11 @@
+model,MAE,sMAPE,MASE
+AutoARIMA,3.313,21.397,0.965
+weekly_rule,3.912,25.051,1.224
+daily_seasonal,3.758,24.342,1.144
+ETS,3.681,29.843,1.062
+XGBoost,3.77,24.04,1.098
+ARIMA + weekly blend,4.24,27.549,1.24
+mean_24h,4.54,29.477,1.319
+last_value,4.96,33.681,1.55
+Prophet,4.889,38.869,1.596
+SARIMA,5.886,47.56,1.943

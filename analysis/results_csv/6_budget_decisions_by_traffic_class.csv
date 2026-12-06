@@ -1,0 +1,109 @@
+approach,traffic_class,budget_multiple,runs,real_overruns,correct,correct_pct,wrong_stops,missed_overruns
+Perfect forecast (upper bound),mid,0.95,16.0,12.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),mid,1.0,16.0,4.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),mid,1.02,16.0,2.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),mid,1.05,16.0,1.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),mid,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,1.0,16.0,8.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,1.02,16.0,3.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,1.05,16.0,1.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,0.95,16.0,12.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,1.0,16.0,6.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,1.02,16.0,4.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,1.05,16.0,2.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,1.1,16.0,2.0,16.0,100.0,0.0,0.0
+Perfect forecast (upper bound),volatile,1.2,16.0,2.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",mid,0.95,16.0,12.0,12.0,75.0,4.0,0.0
+"Static, typical estimate",mid,1.0,16.0,4.0,12.0,75.0,0.0,4.0
+"Static, typical estimate",mid,1.02,16.0,2.0,14.0,87.5,0.0,2.0
+"Static, typical estimate",mid,1.05,16.0,1.0,15.0,93.75,0.0,1.0
+"Static, typical estimate",mid,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",steady,1.0,16.0,8.0,8.0,50.0,0.0,8.0
+"Static, typical estimate",steady,1.02,16.0,3.0,13.0,81.25,0.0,3.0
+"Static, typical estimate",steady,1.05,16.0,1.0,15.0,93.75,0.0,1.0
+"Static, typical estimate",steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate",volatile,0.95,16.0,12.0,12.0,75.0,4.0,0.0
+"Static, typical estimate",volatile,1.0,16.0,6.0,10.0,62.5,0.0,6.0
+"Static, typical estimate",volatile,1.02,16.0,4.0,12.0,75.0,0.0,4.0
+"Static, typical estimate",volatile,1.05,16.0,2.0,14.0,87.5,0.0,2.0
+"Static, typical estimate",volatile,1.1,16.0,2.0,14.0,87.5,0.0,2.0
+"Static, typical estimate",volatile,1.2,16.0,2.0,14.0,87.5,0.0,2.0
+"Static, typical estimate + 10%",mid,0.95,16.0,12.0,12.0,75.0,4.0,0.0
+"Static, typical estimate + 10%",mid,1.0,16.0,4.0,4.0,25.0,12.0,0.0
+"Static, typical estimate + 10%",mid,1.02,16.0,2.0,2.0,12.5,14.0,0.0
+"Static, typical estimate + 10%",mid,1.05,16.0,1.0,1.0,6.25,15.0,0.0
+"Static, typical estimate + 10%",mid,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate + 10%",mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate + 10%",steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+"Static, typical estimate + 10%",steady,1.0,16.0,8.0,8.0,50.0,8.0,0.0
+"Static, typical estimate + 10%",steady,1.02,16.0,3.0,3.0,18.75,13.0,0.0
+"Static, typical estimate + 10%",steady,1.05,16.0,1.0,1.0,6.25,15.0,0.0
+"Static, typical estimate + 10%",steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate + 10%",steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Static, typical estimate + 10%",volatile,0.95,16.0,12.0,12.0,75.0,4.0,0.0
+"Static, typical estimate + 10%",volatile,1.0,16.0,6.0,6.0,37.5,10.0,0.0
+"Static, typical estimate + 10%",volatile,1.02,16.0,4.0,4.0,25.0,12.0,0.0
+"Static, typical estimate + 10%",volatile,1.05,16.0,2.0,2.0,12.5,14.0,0.0
+"Static, typical estimate + 10%",volatile,1.1,16.0,2.0,14.0,87.5,0.0,2.0
+"Static, typical estimate + 10%",volatile,1.2,16.0,2.0,14.0,87.5,0.0,2.0
+"Predictive, Auto-ARIMA",mid,0.95,16.0,12.0,11.0,68.75,4.0,1.0
+"Predictive, Auto-ARIMA",mid,1.0,16.0,4.0,6.0,37.5,8.0,2.0
+"Predictive, Auto-ARIMA",mid,1.02,16.0,2.0,5.0,31.25,9.0,2.0
+"Predictive, Auto-ARIMA",mid,1.05,16.0,1.0,10.0,62.5,5.0,1.0
+"Predictive, Auto-ARIMA",mid,1.1,16.0,0.0,13.0,81.25,3.0,0.0
+"Predictive, Auto-ARIMA",mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",steady,1.0,16.0,8.0,13.0,81.25,1.0,2.0
+"Predictive, Auto-ARIMA",steady,1.02,16.0,3.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",steady,1.05,16.0,1.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, Auto-ARIMA",volatile,0.95,16.0,12.0,10.0,62.5,1.0,5.0
+"Predictive, Auto-ARIMA",volatile,1.0,16.0,6.0,11.0,68.75,2.0,3.0
+"Predictive, Auto-ARIMA",volatile,1.02,16.0,4.0,14.0,87.5,1.0,1.0
+"Predictive, Auto-ARIMA",volatile,1.05,16.0,2.0,15.0,93.75,1.0,0.0
+"Predictive, Auto-ARIMA",volatile,1.1,16.0,2.0,15.0,93.75,1.0,0.0
+"Predictive, Auto-ARIMA",volatile,1.2,16.0,2.0,16.0,100.0,0.0,0.0
+"Predictive, XGBoost",mid,0.95,16.0,12.0,11.0,68.75,4.0,1.0
+"Predictive, XGBoost",mid,1.0,16.0,4.0,3.0,18.75,10.0,3.0
+"Predictive, XGBoost",mid,1.02,16.0,2.0,7.0,43.75,7.0,2.0
+"Predictive, XGBoost",mid,1.05,16.0,1.0,12.0,75.0,3.0,1.0
+"Predictive, XGBoost",mid,1.1,16.0,0.0,14.0,87.5,2.0,0.0
+"Predictive, XGBoost",mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, XGBoost",steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+"Predictive, XGBoost",steady,1.0,16.0,8.0,14.0,87.5,0.0,2.0
+"Predictive, XGBoost",steady,1.02,16.0,3.0,15.0,93.75,0.0,1.0
+"Predictive, XGBoost",steady,1.05,16.0,1.0,15.0,93.75,0.0,1.0
+"Predictive, XGBoost",steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, XGBoost",steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, XGBoost",volatile,0.95,16.0,12.0,5.0,31.25,2.0,9.0
+"Predictive, XGBoost",volatile,1.0,16.0,6.0,7.0,43.75,3.0,6.0
+"Predictive, XGBoost",volatile,1.02,16.0,4.0,10.0,62.5,2.0,4.0
+"Predictive, XGBoost",volatile,1.05,16.0,2.0,13.0,81.25,1.0,2.0
+"Predictive, XGBoost",volatile,1.1,16.0,2.0,13.0,81.25,1.0,2.0
+"Predictive, XGBoost",volatile,1.2,16.0,2.0,14.0,87.5,0.0,2.0
+"Predictive, same hour last week",mid,0.95,16.0,12.0,12.0,75.0,4.0,0.0
+"Predictive, same hour last week",mid,1.0,16.0,4.0,3.0,18.75,11.0,2.0
+"Predictive, same hour last week",mid,1.02,16.0,2.0,4.0,25.0,10.0,2.0
+"Predictive, same hour last week",mid,1.05,16.0,1.0,10.0,62.5,5.0,1.0
+"Predictive, same hour last week",mid,1.1,16.0,0.0,14.0,87.5,2.0,0.0
+"Predictive, same hour last week",mid,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, same hour last week",steady,0.95,16.0,16.0,16.0,100.0,0.0,0.0
+"Predictive, same hour last week",steady,1.0,16.0,8.0,14.0,87.5,0.0,2.0
+"Predictive, same hour last week",steady,1.02,16.0,3.0,15.0,93.75,0.0,1.0
+"Predictive, same hour last week",steady,1.05,16.0,1.0,15.0,93.75,0.0,1.0
+"Predictive, same hour last week",steady,1.1,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, same hour last week",steady,1.2,16.0,0.0,16.0,100.0,0.0,0.0
+"Predictive, same hour last week",volatile,0.95,16.0,12.0,12.0,75.0,2.0,2.0
+"Predictive, same hour last week",volatile,1.0,16.0,6.0,4.0,25.0,8.0,4.0
+"Predictive, same hour last week",volatile,1.02,16.0,4.0,5.0,31.25,8.0,3.0
+"Predictive, same hour last week",volatile,1.05,16.0,2.0,10.0,62.5,4.0,2.0
+"Predictive, same hour last week",volatile,1.1,16.0,2.0,13.0,81.25,1.0,2.0
+"Predictive, same hour last week",volatile,1.2,16.0,2.0,14.0,87.5,0.0,2.0

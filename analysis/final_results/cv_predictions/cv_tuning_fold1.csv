@@ -1,0 +1,17 @@
+model,setting,validation_mean_MAE,fold
+ETS,"{""seasonal"": false, ""weekly_blend"": 0.0}",8.637230302228767e-05,1
+ETS,"{""seasonal"": false, ""weekly_blend"": 0.5}",0.00010060190044987813,1
+ETS,"{""seasonal"": true, ""weekly_blend"": 0.0}",4.964167012027491e-05,1
+ETS,"{""seasonal"": true, ""weekly_blend"": 0.5}",8.926025119092823e-05,1
+ARIMA,"{""order"": [1, 0, 0], ""weekly_blend"": 0.25}",0.000165728139284385,1
+ARIMA,"{""order"": [1, 0, 0], ""weekly_blend"": 0.5}",0.00014222093232708885,1
+ARIMA,"{""order"": [1, 0, 0], ""weekly_blend"": 0.75}",0.00012850265064926625,1
+ARIMA,"{""order"": [1, 1, 1], ""weekly_blend"": 0.25}",9.084122499009714e-05,1
+ARIMA,"{""order"": [1, 1, 1], ""weekly_blend"": 0.5}",0.00010065879767853419,1
+ARIMA,"{""order"": [1, 1, 1], ""weekly_blend"": 0.75}",0.00011633164800118345,1
+Prophet,"{""changepoint_prior"": 0.05, ""weekly_blend"": 0.0, ""weekly_prior"": 0.1}",0.00011221569758447034,1
+Prophet,"{""changepoint_prior"": 0.05, ""weekly_blend"": 0.0, ""weekly_prior"": 1.0}",0.00012822532737063493,1
+Prophet,"{""changepoint_prior"": 0.2, ""weekly_blend"": 0.0, ""weekly_prior"": 5.0}",0.00012222024841195377,1
+XGBoost,"{""learning_rate"": 0.04, ""max_depth"": 2, ""n_estimators"": 120}",0.00013511245936540577,1
+XGBoost,"{""learning_rate"": 0.04, ""max_depth"": 3, ""n_estimators"": 120}",0.00013122879111651434,1
+XGBoost,"{""learning_rate"": 0.03, ""max_depth"": 2, ""n_estimators"": 220}",0.00012626352835126012,1

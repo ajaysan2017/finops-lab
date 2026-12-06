@@ -1,0 +1,10 @@
+model,mean_diff_x1e-4,ci_low_x1e-4,ci_high_x1e-4,better_on_curves,curves,clear_difference
+AutoARIMA,-0.086,-1.772,1.559,29,36,False
+XGBoost,0.015,-0.681,0.807,27,36,False
+ETS,0.03,-1.006,1.137,29,36,False
+daily_seasonal,0.359,-1.273,1.978,24,36,False
+ARIMA + weekly blend,0.63,-0.36,1.793,25,36,False
+mean_24h,1.263,-0.645,3.115,22,36,False
+Prophet,1.355,-0.087,2.749,13,36,False
+last_value,1.621,-0.286,3.416,18,36,False
+SARIMA,2.632,0.702,4.561,8,36,True

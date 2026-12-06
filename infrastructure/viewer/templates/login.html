@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Experiment viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <section class="login-art" aria-hidden="true">
+    <div class="brand" style="padding:0">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i></span>Experiment viewer
+    </div>
+    <div>
+      <div class="grid">
+        {% for k in 'ggbggaggggbgggggbgggggggagggbgggggggggagggbggggggggggggaggbgggggggbggggggggggggaggggggbgggg' %}<i class="{{ k if k != 'g' else ('g' if loop.index % 3 else '') }}"></i>{% endfor %}
+      </div>
+      <h1 style="margin-top:36px">See what ran, and what it cost.</h1>
+      <p>The virtual machine, the workload and the list-price cost of every run in the dataset.</p>
+    </div>
+  </section>
+  <section class="login-form">
+    <form method="post">
+      <h2>Log in</h2>
+      <label>Username <input name="username" autocomplete="username" required autofocus></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+      <button>Log in</button>
+    </form>
+  </section>
+</div>
+</body>
+</html>

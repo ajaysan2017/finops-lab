@@ -1,0 +1,12 @@
+projection,avg_error_pct_of_actual,avg_signed_error_pct,correlation_with_actual_cost,rank_correlation_with_actual_cost,avg_error_pct_steady,avg_error_pct_mid,avg_error_pct_volatile
+"Static, typical estimate",4.619,0.75,0.627,0.317,1.398,4.135,8.323
+"Predictive, Same hour last week",7.248,1.536,0.077,0.122,0.819,8.638,12.286
+"Predictive, XGBoost",8.596,-2.167,0.043,0.1,0.931,8.203,16.653
+"Predictive, Auto-ARIMA",9.034,-2.718,0.558,0.439,0.64,8.414,18.048
+"Predictive, ARIMA with weekly blend",10.929,-3.833,0.241,0.201,0.907,9.332,22.549
+"Predictive, Same hour yesterday",12.43,-6.051,0.532,0.397,0.776,11.192,25.323
+"Predictive, Mean of last 24 hours",12.43,-6.051,0.532,0.397,0.776,11.192,25.323
+"Predictive, ETS",13.424,-6.86,0.272,0.253,0.983,9.982,29.308
+"Predictive, Last value",21.367,-12.151,0.478,0.267,5.265,14.871,43.964
+"Predictive, Prophet",25.16,-10.674,0.578,0.342,6.95,31.01,37.52
+"Predictive, SARIMA",35.685,-34.657,0.417,0.346,10.121,44.271,52.664

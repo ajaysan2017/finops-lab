@@ -1,0 +1,51 @@
+{
+  "ETS": {
+    "seasonal": true,
+    "weekly_blend": 0.0
+  },
+  "ARIMA": {
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "weekly_blend": 0.25
+  },
+  "Prophet": {
+    "weekly_prior": 0.1,
+    "changepoint_prior": 0.05,
+    "weekly_blend": 0.0
+  },
+  "SARIMA": {
+    "order": [
+      1,
+      0,
+      0
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      24
+    ],
+    "weekly_blend": 0.0,
+    "status": "commented out; not evaluated"
+  },
+  "AutoARIMA": {
+    "m": 24,
+    "seasonal": true,
+    "status": "commented out; not evaluated"
+  },
+  "XGBoost": {
+    "learning_rate": 0.04,
+    "max_depth": 2,
+    "n_estimators": 120
+  },
+  "GRU-Attention": {
+    "input_window": 168,
+    "output_block": 24,
+    "epochs": 6,
+    "scale": "per-run first-week average",
+    "attention": "2-head self-attention"
+  }
+}

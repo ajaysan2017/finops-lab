@@ -1,0 +1,12 @@
+/tmp/claude-0/-home-claude/5f1009a1-047b-53c3-83db-825a57834bb1/scratchpad/phaseB_code/finops_budget_test.rego:7:
+data.finops.budget_test.test_stop_when_projection_above_budget: PASS (473.985µs)
+/tmp/claude-0/-home-claude/5f1009a1-047b-53c3-83db-825a57834bb1/scratchpad/phaseB_code/finops_budget_test.rego:11:
+data.finops.budget_test.test_keep_when_projection_below_budget: PASS (305.744µs)
+/tmp/claude-0/-home-claude/5f1009a1-047b-53c3-83db-825a57834bb1/scratchpad/phaseB_code/finops_budget_test.rego:15:
+data.finops.budget_test.test_keep_when_projection_equals_budget: PASS (1.145047ms)
+/tmp/claude-0/-home-claude/5f1009a1-047b-53c3-83db-825a57834bb1/scratchpad/phaseB_code/finops_budget_test.rego:24:
+data.finops.budget_test.test_batch_decisions: PASS (460.254µs)
+/tmp/claude-0/-home-claude/5f1009a1-047b-53c3-83db-825a57834bb1/scratchpad/phaseB_code/finops_budget_test.rego:19:
+data.finops.budget_test.test_deny_message_only_when_stopping: PASS (658.475µs)
+--------------------------------------------------------------------------------
+PASS: 5/5

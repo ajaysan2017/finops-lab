@@ -1,0 +1,6 @@
+Approach,Average predicted week-2 cost ($),Average distance from actual cost (%),"Correct decisions, average of six budgets (%)",Steady traffic (%),Mid traffic (%),Volatile traffic (%),Wrong stops at budget 1.00,Missed overruns at budget 1.00
+"Actual cost, perfect forecast",0.2873,0,100,100,100,100,0,0
+Static: fixed typical estimate,0.2873,4.6,85.1,87.5,88.5,79.2,0,18
+Predictive: Auto-ARIMA,0.2791,9.0,81.6,96.9,63.5,84.4,11,7
+Predictive: XGBoost,0.2775,8.6,75.3,95.8,65.6,64.6,13,11
+Predictive: same hour last week,0.2882,7.2,72.6,95.8,61.5,60.4,19,8

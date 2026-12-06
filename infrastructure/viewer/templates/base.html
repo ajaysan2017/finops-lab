@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Experiment viewer{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="{{ url_for('index') }}" style="padding:0">Experiment viewer</a>
+    <button type="button" id="nav-toggle" aria-label="Open run list">Runs</button>
+  </div>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Experiment
+      </a>
+      <h2>Runs</h2>
+      <ul class="cust-list">
+        {% for ru in runs %}
+        <li>
+          <a href="{{ url_for('run_page', run_id=ru.run_id) }}" {% if r is defined and r.run_id == ru.run_id %}aria-current="page"{% endif %}>
+            <span class="avatar">{{ ru.profile[:1]|upper }}</span>
+            <span class="cust-name">{{ ru.label }}</span>
+            <span class="dot {{ 'on' if ru.status == 'done' }}" title="{{ 'Finished' if ru.status == 'done' else 'Running: ' ~ ru.ticks_done ~ ' hours played' }}"></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="side-foot">
+        <p class="muted" style="font-size:12px;margin:0 8px 10px">Reading <span class="mono">{{ dataset_dir }}</span></p>
+        <form method="post" action="{{ url_for('logout') }}"><button>Log out</button></form>
+      </div>
+    </aside>
+    <main class="main">{% block content %}{% endblock %}</main>
+  </div>
+  <script>
+    document.getElementById("nav-toggle").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+  </script>
+</body>
+</html>

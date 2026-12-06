@@ -1,0 +1,37 @@
+approach,budget_multiple,n_runs,runs_that_really_went_over_budget,correct_decisions,correct_pct,wrong_stops_(stopped_but_stayed_within_budget),missed_overruns_(kept_but_went_over_budget),missed_overrun_total_usd
+Perfect forecast (upper bound),0.95,48.0,40.0,48.0,100.0,0.0,0.0,0.0
+Perfect forecast (upper bound),1.0,48.0,18.0,48.0,100.0,0.0,0.0,0.0
+Perfect forecast (upper bound),1.02,48.0,9.0,48.0,100.0,0.0,0.0,0.0
+Perfect forecast (upper bound),1.05,48.0,4.0,48.0,100.0,0.0,0.0,0.0
+Perfect forecast (upper bound),1.1,48.0,2.0,48.0,100.0,0.0,0.0,0.0
+Perfect forecast (upper bound),1.2,48.0,2.0,48.0,100.0,0.0,0.0,0.0
+"Static, typical estimate",0.95,48.0,40.0,40.0,83.3333,8.0,0.0,0.0
+"Static, typical estimate",1.0,48.0,18.0,30.0,62.5,0.0,18.0,0.3451
+"Static, typical estimate",1.02,48.0,9.0,39.0,81.25,0.0,9.0,0.2746
+"Static, typical estimate",1.05,48.0,4.0,44.0,91.6667,0.0,4.0,0.2247
+"Static, typical estimate",1.1,48.0,2.0,46.0,95.8333,0.0,2.0,0.1868
+"Static, typical estimate",1.2,48.0,2.0,46.0,95.8333,0.0,2.0,0.128
+"Static, typical estimate + 10%",0.95,48.0,40.0,40.0,83.3333,8.0,0.0,0.0
+"Static, typical estimate + 10%",1.0,48.0,18.0,18.0,37.5,30.0,0.0,0.0
+"Static, typical estimate + 10%",1.02,48.0,9.0,9.0,18.75,39.0,0.0,0.0
+"Static, typical estimate + 10%",1.05,48.0,4.0,4.0,8.3333,44.0,0.0,0.0
+"Static, typical estimate + 10%",1.1,48.0,2.0,46.0,95.8333,0.0,2.0,0.1868
+"Static, typical estimate + 10%",1.2,48.0,2.0,46.0,95.8333,0.0,2.0,0.128
+"Predictive, Auto-ARIMA",0.95,48.0,40.0,37.0,77.0833,5.0,6.0,0.0717
+"Predictive, Auto-ARIMA",1.0,48.0,18.0,30.0,62.5,11.0,7.0,0.0427
+"Predictive, Auto-ARIMA",1.02,48.0,9.0,35.0,72.9167,10.0,3.0,0.0153
+"Predictive, Auto-ARIMA",1.05,48.0,4.0,41.0,85.4167,6.0,1.0,0.0019
+"Predictive, Auto-ARIMA",1.1,48.0,2.0,44.0,91.6667,4.0,0.0,0.0
+"Predictive, Auto-ARIMA",1.2,48.0,2.0,48.0,100.0,0.0,0.0,0.0
+"Predictive, XGBoost",0.95,48.0,40.0,32.0,66.6667,6.0,10.0,0.3859
+"Predictive, XGBoost",1.0,48.0,18.0,24.0,50.0,13.0,11.0,0.3079
+"Predictive, XGBoost",1.02,48.0,9.0,32.0,66.6667,9.0,7.0,0.2571
+"Predictive, XGBoost",1.05,48.0,4.0,40.0,83.3333,4.0,4.0,0.2247
+"Predictive, XGBoost",1.1,48.0,2.0,43.0,89.5833,3.0,2.0,0.1868
+"Predictive, XGBoost",1.2,48.0,2.0,46.0,95.8333,0.0,2.0,0.128
+"Predictive, same hour last week",0.95,48.0,40.0,40.0,83.3333,6.0,2.0,0.275
+"Predictive, same hour last week",1.0,48.0,18.0,21.0,43.75,19.0,8.0,0.2872
+"Predictive, same hour last week",1.02,48.0,9.0,24.0,50.0,18.0,6.0,0.2539
+"Predictive, same hour last week",1.05,48.0,4.0,35.0,72.9167,9.0,4.0,0.2247
+"Predictive, same hour last week",1.1,48.0,2.0,43.0,89.5833,3.0,2.0,0.1868
+"Predictive, same hour last week",1.2,48.0,2.0,46.0,95.8333,0.0,2.0,0.128

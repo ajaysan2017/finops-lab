@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ r.label }} · Experiment viewer{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ r.label }}</h1>
+    <p class="sub mono">{{ r.run_id }}</p>
+  </div>
+  <div class="head-actions">
+    <span id="status"></span>
+    <button class="ghost" id="refresh">Refresh</button>
+  </div>
+</div>
+
+<div id="run-summary"></div>
+<div id="errors" class="alert"></div>
+<h2 class="muted" style="font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;margin:22px 0 10px">Virtual machine</h2>
+<div id="totals" class="stats"></div>
+<section class="fleet" aria-label="Fleet map">
+  <div class="fleet-head">
+    <span>Fleet map</span>
+    <span class="legend"><span><i style="background:var(--run)"></i>Running</span><span><i style="background:var(--stop)"></i>Stopped</span></span>
+  </div>
+  <div id="regions" class="regions"></div>
+</section>
+
+<div class="toolbar">
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="filter" placeholder="Search name, type, OS, region" aria-label="Search machines">
+  </label>
+  <div class="chips" role="group" aria-label="State filter">
+    <button class="chip" data-state="all" aria-pressed="true">All</button>
+    <button class="chip" data-state="running" aria-pressed="false">Running</button>
+    <button class="chip" data-state="stopped" aria-pressed="false">Stopped</button>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="scroll">
+    <table id="instances">
+      <thead>
+        <tr>
+          <th data-key="name">Machine</th><th data-key="state">State</th><th data-key="type">Type</th>
+          <th data-key="vcpus" class="num">vCPU</th><th data-key="memory_gib" class="num">RAM</th>
+          <th data-key="os">OS</th><th data-key="storage_gib" class="num">Storage</th><th data-key="region">Region</th>
+          <th data-key="hourly_usd" class="num">Per hour</th><th data-key="monthly_usd" class="num">Per month</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div id="empty" class="empty" hidden></div>
+</div>
+<p class="foot-note">The state is the latest hourly snapshot. Monthly cost is the list price × 730 hours for a running machine; it excludes the disk. IP addresses are not recorded, so the data can be shared publicly.</p>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<script>window.RUN_ID = {{ r.run_id|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

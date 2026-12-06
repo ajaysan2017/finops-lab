@@ -1,0 +1,11 @@
+model,steady,mid,volatile
+AutoARIMA,0.747,2.486,6.77
+weekly_rule,1.046,3.262,6.35
+daily_seasonal,1.012,2.835,7.134
+ETS,0.812,2.751,7.44
+XGBoost,0.766,2.669,7.83
+ARIMA + weekly blend,0.8,2.68,8.631
+mean_24h,0.751,2.898,9.69
+last_value,1.195,3.319,10.198
+Prophet,1.374,5.671,8.893
+SARIMA,2.082,7.756,9.716
